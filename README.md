@@ -92,5 +92,5 @@ Aplikasi sudah terhubung langsung ke server Supabase. Silakan jalankan `flutter 
 Google Drive: https://drive.google.com/drive/folders/1z1KH2TEP_akIwczEnXsizDJLsiDWQSRu?usp=sharing
 
 ## Tim Pengembang 
-Ai Siti Qomariah (24552011276) - Frontend & UI/UX 
-Jelita Rhuslieta (24552011371) - Full-Stack Developer & UI/UX 
+- Ai Siti Qomariah (24552011276) - Frontend & UI/UX 
+- Jelita Rhuslieta (24552011371) - Full-Stack Developer & UI/UX 
