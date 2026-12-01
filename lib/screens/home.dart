@@ -5,8 +5,14 @@ import '../characters.dart';
 import '../state.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import '../avatar.dart';
 import 'entry.dart';
 import 'pickup.dart';
+import 'addresses.dart';
+import 'change_password.dart';
+import 'help.dart';
+import 'notifications.dart';
+import 'profile_edit.dart';
 
 // ======================================================== Shell + bottom nav
 class HomeShell extends StatelessWidget {
@@ -1398,6 +1404,7 @@ class ProfileTab extends StatelessWidget {
         for (final m in const [
           (Icons.person_outline_rounded, 'Data diri'),
           (Icons.place_outlined, 'Alamat tersimpan'),
+          (Icons.lock_outline_rounded, 'Ganti kata sandi'),
           (Icons.notifications_none_rounded, 'Notifikasi'),
           (Icons.help_outline_rounded, 'Bantuan'),
         ])
@@ -1405,7 +1412,22 @@ class ProfileTab extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 10),
             child: SoftCard(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-              onTap: () => toast(context, 'Fitur ini belum tersedia di demo'),
+              onTap: () {
+                Widget? page;
+                switch (m.$2) {
+                  case 'Data diri':
+                    page = const EditProfileScreen();
+                  case 'Alamat tersimpan':
+                    page = const AddressesScreen();
+                  case 'Ganti kata sandi':
+                    page = const ChangePasswordScreen();
+                  case 'Notifikasi':
+                    page = const NotificationsScreen();
+                  case 'Bantuan':
+                    page = const HelpScreen();
+                }
+                if (page != null) Navigator.push(context, fade(page));
+              },
               child: Row(
                 children: [
                   Icon(m.$1, color: C.leaf),
