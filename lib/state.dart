@@ -1,11 +1,15 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import 'supa.dart';
 
 /// 12500 -> "12.500", 1.5 (dec: 1) -> "1,5"
 String fmt(num v, {int dec = 0}) {
   final parts = v.toStringAsFixed(dec).split('.');
-  final ip = parts[0].replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (m) => '.');
+  final ip = parts[0].replaceAllMapped(
+    RegExp(r'\B(?=(\d{3})+(?!\d))'),
+    (m) => '.',
+  );
   return dec > 0 ? '$ip,${parts[1]}' : ip;
 }
 
@@ -16,7 +20,12 @@ class WasteType {
 }
 
 const wasteTypes = <WasteType>[
-  WasteType('plastik', 'Plastik', 'Bilas, keringkan, lepas tutup dan label.', 100),
+  WasteType(
+    'plastik',
+    'Plastik',
+    'Bilas, keringkan, lepas tutup dan label.',
+    100,
+  ),
   WasteType('kertas', 'Kertas', 'Jaga tetap kering dan bebas minyak.', 60),
   WasteType('kaleng', 'Kaleng', 'Kosongkan isi dan pipihkan bila bisa.', 120),
   WasteType('kaca', 'Kaca', 'Bilas dan bungkus bagian yang tajam.', 40),
@@ -24,13 +33,21 @@ const wasteTypes = <WasteType>[
   WasteType('lain', 'Lainnya', 'Pisahkan dari sampah basah.', 30),
 ];
 
-WasteType typeOf(String id) => wasteTypes.firstWhere((t) => t.id == id, orElse: () => wasteTypes.last);
+WasteType typeOf(String id) =>
+    wasteTypes.firstWhere((t) => t.id == id, orElse: () => wasteTypes.last);
 
 class PickupRecord {
   final String label, primary, date, status;
   final double kg;
   final int points;
-  const PickupRecord(this.label, this.primary, this.kg, this.points, this.date, this.status);
+  const PickupRecord(
+    this.label,
+    this.primary,
+    this.kg,
+    this.points,
+    this.date,
+    this.status,
+  );
 }
 
 class WalletTx {
@@ -39,7 +56,20 @@ class WalletTx {
   const WalletTx(this.title, this.date, this.amount);
 }
 
-const _bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+const _bulan = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'Mei',
+  'Jun',
+  'Jul',
+  'Agu',
+  'Sep',
+  'Okt',
+  'Nov',
+  'Des',
+];
 String _tgl(DateTime d) => '${d.day} ${_bulan[d.month - 1]} ${d.year}';
 
 class AppState extends ChangeNotifier {
@@ -55,7 +85,10 @@ class AppState extends ChangeNotifier {
   int points = 0;
   double totalKg = 0;
   final double monthlyGoal = 20;
-  List<double> weekly = List.filled(7, 0.0); // 7 hari terakhir, indeks 6 = hari ini
+  List<double> weekly = List.filled(
+    7,
+    0.0,
+  ); // 7 hari terakhir, indeks 6 = hari ini
   Map<String, double> breakdown = {};
   List<PickupRecord> history = [];
   List<WalletTx> tx = [];
@@ -70,7 +103,10 @@ class AppState extends ChangeNotifier {
 
   int get rupiah => points * 10; // 100 poin = Rp1.000
   double get co2 => totalKg * 1.5; // estimasi kasar
-  int get estPoints => selected.fold<int>(0, (s, id) => s + (weight / selected.length * typeOf(id).ptsPerKg).round());
+  int get estPoints => selected.fold<int>(
+    0,
+    (s, id) => s + (weight / selected.length * typeOf(id).ptsPerKg).round(),
+  );
 
   void _seedDemo() {
     name = 'Aluna';
@@ -80,9 +116,30 @@ class AppState extends ChangeNotifier {
     weekly = [1.2, 2.4, 0.8, 3.1, 1.9, 2.6, 0.5];
     breakdown = {'Plastik': 7.5, 'Kertas': 3.0, 'Kaleng': 2.0};
     history = [
-      const PickupRecord('Plastik', 'plastik', 1.2, 120, '12 Nov 2026', 'Selesai'),
-      const PickupRecord('Kertas, Kardus', 'kertas', 3.0, 180, '8 Nov 2026', 'Selesai'),
-      const PickupRecord('Kaleng', 'kaleng', 0.8, 0, '2 Nov 2026', 'Dibatalkan'),
+      const PickupRecord(
+        'Plastik',
+        'plastik',
+        1.2,
+        120,
+        '12 Nov 2026',
+        'Selesai',
+      ),
+      const PickupRecord(
+        'Kertas, Kardus',
+        'kertas',
+        3.0,
+        180,
+        '8 Nov 2026',
+        'Selesai',
+      ),
+      const PickupRecord(
+        'Kaleng',
+        'kaleng',
+        0.8,
+        0,
+        '2 Nov 2026',
+        'Dibatalkan',
+      ),
     ];
     tx = [
       const WalletTx('Pickup Plastik', '12 Nov 2026', 120),
@@ -106,7 +163,11 @@ class AppState extends ChangeNotifier {
     final user = db.auth.currentUser;
     if (user == null) return;
     email = user.email ?? email;
-    final p = await db.from('profiles').select().eq('id', user.id).maybeSingle();
+    final p = await db
+        .from('profiles')
+        .select()
+        .eq('id', user.id)
+        .maybeSingle();
     if (p != null) {
       final n = (p['name'] as String?)?.trim();
       if (n != null && n.isNotEmpty) name = n;
@@ -114,13 +175,22 @@ class AppState extends ChangeNotifier {
       final a = p['address'] as String?;
       if (a != null && a.isNotEmpty) address = a;
     }
-    final rows = await db.from('pickups').select().order('created_at', ascending: false);
-    final txRows = await db.from('wallet_tx').select().order('created_at', ascending: false);
+    final rows = await db
+        .from('pickups')
+        .select()
+        .order('created_at', ascending: false);
+    final txRows = await db
+        .from('wallet_tx')
+        .select()
+        .order('created_at', ascending: false);
     _rebuild(rows, txRows);
     notifyListeners();
   }
 
-  void _rebuild(List<Map<String, dynamic>> rows, List<Map<String, dynamic>> txRows) {
+  void _rebuild(
+    List<Map<String, dynamic>> rows,
+    List<Map<String, dynamic>> txRows,
+  ) {
     history = [
       for (final r in rows)
         PickupRecord(
@@ -134,7 +204,11 @@ class AppState extends ChangeNotifier {
     ];
     tx = [
       for (final r in txRows)
-        WalletTx(r['title'] as String, _tgl(DateTime.parse(r['created_at'] as String).toLocal()), (r['amount'] as num).toInt()),
+        WalletTx(
+          r['title'] as String,
+          _tgl(DateTime.parse(r['created_at'] as String).toLocal()),
+          (r['amount'] as num).toInt(),
+        ),
     ];
     points = tx.fold<int>(0, (s, t) => s + t.amount);
     totalKg = 0;
@@ -199,9 +273,18 @@ class AppState extends ChangeNotifier {
   }
 
   /// Mengembalikan true bila email perlu diverifikasi dulu sebelum bisa masuk.
-  Future<bool> register({required String fullName, required String email, required String phone, required String password}) async {
+  Future<bool> register({
+    required String fullName,
+    required String email,
+    required String phone,
+    required String password,
+  }) async {
     if (supaConfigured) {
-      final r = await db.auth.signUp(email: email, password: password, data: {'name': fullName, 'phone': phone});
+      final r = await db.auth.signUp(
+        email: email,
+        password: password,
+        data: {'name': fullName, 'phone': phone},
+      );
       if (r.session == null) return true;
       loggedIn = true;
       await refresh();
@@ -230,6 +313,35 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<bool> updateProfile({
+    required String newName,
+    required String newPhone,
+    required String newAddress,
+  }) async {
+    if (supaConfigured && db.auth.currentUser != null) {
+      try {
+        await db.from('profiles').upsert({
+          'id': db.auth.currentUser!.id,
+          'name': newName,
+          'phone': newPhone,
+          'address': newAddress,
+        });
+      } catch (_) {
+        return false;
+      }
+    } else {
+      final p = await SharedPreferences.getInstance();
+      await p.setString('name', newName);
+      await p.setString('phone', newPhone);
+      await p.setString('address', newAddress);
+    }
+    name = newName;
+    phone = newPhone;
+    address = newAddress;
+    notifyListeners();
+    return true;
+  }
+
   // ------------------------------------------------------------ pickup dan dompet
   Future<bool> completePickup() async {
     final pts = estPoints;
@@ -247,7 +359,10 @@ class AppState extends ChangeNotifier {
           'pickup_slot': slot,
           'notes': notes,
         });
-        await db.from('wallet_tx').insert({'title': 'Pickup $label', 'amount': pts});
+        await db.from('wallet_tx').insert({
+          'title': 'Pickup $label',
+          'amount': pts,
+        });
         await refresh();
         return true;
       } catch (_) {
@@ -261,7 +376,10 @@ class AppState extends ChangeNotifier {
       final k = typeOf(id).label;
       breakdown[k] = (breakdown[k] ?? 0) + weight / selected.length;
     }
-    history.insert(0, PickupRecord(label, selected.first, weight, pts, 'Hari ini', 'Selesai'));
+    history.insert(
+      0,
+      PickupRecord(label, selected.first, weight, pts, 'Hari ini', 'Selesai'),
+    );
     tx.insert(0, WalletTx('Pickup $label', 'Hari ini', pts));
     notifyListeners();
     return true;
@@ -286,7 +404,10 @@ class AppState extends ChangeNotifier {
       } catch (_) {}
       return;
     }
-    history.insert(0, PickupRecord(label, selected.first, weight, 0, 'Hari ini', 'Dibatalkan'));
+    history.insert(
+      0,
+      PickupRecord(label, selected.first, weight, 0, 'Hari ini', 'Dibatalkan'),
+    );
     notifyListeners();
   }
 
@@ -294,7 +415,10 @@ class AppState extends ChangeNotifier {
   Future<bool> withdraw(String provider, int pts) async {
     if (supaConfigured) {
       try {
-        await db.from('wallet_tx').insert({'title': 'Pencairan $provider', 'amount': -pts});
+        await db.from('wallet_tx').insert({
+          'title': 'Pencairan $provider',
+          'amount': -pts,
+        });
         await refresh();
         return true;
       } catch (_) {
