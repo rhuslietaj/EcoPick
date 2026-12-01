@@ -87,3 +87,10 @@ Aplikasi sudah terhubung langsung ke server Supabase. Silakan jalankan `flutter 
 - [x] Sistem notifikasi dan halaman bantuan
 - [ ] Penukaran poin Eco-Wallet ke e-wallet
 - [ ] Sinkronisasi akun Google
+
+## Laporan dan Dokumentasi
+Google Drive: https://drive.google.com/drive/folders/1z1KH2TEP_akIwczEnXsizDJLsiDWQSRu?usp=sharing
+
+## Tim Pengembang 
+Ai Siti Qomariah (24552011276) - Frontend & UI/UX 
+Jelita Rhuslieta (24552011371) - Full-Stack Developer & UI/UX 
