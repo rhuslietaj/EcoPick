@@ -89,4 +89,4 @@ Aplikasi sudah terhubung langsung ke server Supabase. Silakan jalankan `flutter 
 - [ ] Sinkronisasi akun Google
 
 ## Laporan dan Dokumentasi
-Google drive: https://drive.google.com/drive/folders/1z1KH2TEP_akIwczEnXsizDJLsiDWQSRu?usp=sharing
+Google Drive: https://drive.google.com/drive/folders/1z1KH2TEP_akIwczEnXsizDJLsiDWQSRu?usp=sharing
