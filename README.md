@@ -85,4 +85,4 @@ Aplikasi sudah terhubung langsung ke server Supabase. Silakan jalankan `flutter 
 - [x] Impact Tracker
 - [x] Fitur edit profil pengguna (data diri, alamat tersimpan, ubah kata sandi, dan foto profil)
 - [x] Sistem notifikasi dan halaman bantuan
-- [x] Penukaran poin Eco-Wallet ke e-wallet
+- [ ] Penukaran poin Eco-Wallet ke e-wallet
