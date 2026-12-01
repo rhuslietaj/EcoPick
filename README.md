@@ -6,9 +6,9 @@ Aplikasi mobile berbasis Flutter untuk memudahkan pengelolaan dan penjemputan sa
 
 ## Tampilan Aplikasi
 
-| Halaman Masuk & Beranda | Pemindaian Sampah (AI Scan) | Penjemputan & Eco-Wallet | Profil & Pengaturan |
+| Halaman Masuk & Beranda | Pemindaian Sampah (AI Scan) | Penjemputan | Profil & Pengaturan |
 | :---: | :---: | :---: | :---: |
-| ![Beranda](assets/screenshots/home.png) | ![AI Scan](assets/screenshots/scan.png) | ![Pickup](assets/screenshots/pickup.png) | ![Profil](assets/screenshots/profile.png) |
+| ![Beranda](assets/screenshots/home.jpeg) | ![AI Scan](assets/screenshots/scan.jpeg) | ![Pickup](assets/screenshots/pickup.jpeg) | ![Profil](assets/screenshots/profile.jpeg) |
 
 ---
 
