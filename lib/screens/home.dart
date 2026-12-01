@@ -1367,15 +1367,7 @@ class ProfileTab extends StatelessWidget {
           padding: const EdgeInsets.all(22),
           child: Column(
             children: [
-              Container(
-                width: 116,
-                height: 116,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: C.mint,
-                ),
-                child: const Center(child: Mascot(mood: Mood.wink, size: 104)),
-              ),
+              const UserAvatar(size: 116),
               const SizedBox(height: 14),
               Text(app.name, style: disp(27)),
               const SizedBox(height: 2),
