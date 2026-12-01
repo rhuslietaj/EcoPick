@@ -1,6 +1,7 @@
 // Edge Function "scan": menerima foto dari aplikasi, memanggil Gemini dengan
 // kunci rahasia (GEMINI_API_KEY, disimpan sebagai Secret), lalu mengembalikan hasilnya.
 // Kunci TIDAK pernah ada di aplikasi.
+// @ts-nocheck
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
